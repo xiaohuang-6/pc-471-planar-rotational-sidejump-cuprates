@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "data/audit_summary.json": {
+      "bytes": 3827,
+      "sha256": "ea24aa53393efad83addb77bb64e0fac9a1ad09e28b765813f76f4ae897bed72"
+    },
+    "data/cpp_crosscheck.json": {
+      "bytes": 1272,
+      "sha256": "222b26714010c10ad8a1aeb7a6af362cb7da456d03dc22751d6ba939207a2ed5"
+    },
+    "data/results_t1.json": {
+      "bytes": 38464,
+      "sha256": "d3cb454efc491c960485120840a657a194dafeba58ab016cf4b7ca8458391e38"
+    },
+    "data/results_t2.json": {
+      "bytes": 19627,
+      "sha256": "28833866019c6aaa057597cf5560f19e97770a69d09b839de63bd62f1c6e12c8"
+    },
+    "data/results_t3.json": {
+      "bytes": 28589,
+      "sha256": "c79b2041616eadf209517e129397c855903ee73405bc166992dbd4bd40e9440d"
+    },
+    "data/results_t4.json": {
+      "bytes": 5789,
+      "sha256": "7ab5ecf210c49a6334354bbd45124cec62d4c01fb9a4652e0c4184a9ac44646e"
+    },
+    "data/results_t5.json": {
+      "bytes": 17351,
+      "sha256": "88a9b0a91648d10ae9dd74f16c93d3a6905f5d97a035fd968a03154ca107e178"
+    },
+    "data/tamper_results.json": {
+      "bytes": 3522,
+      "sha256": "ed7e2bf18a7935625d792ce90d6db4993a9a95173cad07b9e628523e0a2d4ba8"
+    }
+  },
+  "cpp_flags": "-std=c++17 -O2 -Wall -Wextra -Werror",
+  "id": "PC-000471",
+  "problem": "PC-471",
+  "python_version": "3.13.18"
+}

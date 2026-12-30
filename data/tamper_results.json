@@ -1,0 +1,167 @@
+{
+  "all_rejected": true,
+  "rejected_count": 40,
+  "tests": [
+    {
+      "name": "refuse_python_dash_O_exit_2",
+      "rejected": true
+    },
+    {
+      "name": "refuse_PYTHONOPTIMIZE_1_exit_2",
+      "rejected": true
+    },
+    {
+      "name": "refuse_python_dash_OO_exit_2",
+      "rejected": true
+    },
+    {
+      "name": "t1_tamper_d4h_claim_allows_planar",
+      "rejected": true
+    },
+    {
+      "name": "t1_tamper_d2h_d3_planar_forbidden",
+      "rejected": true
+    },
+    {
+      "name": "t1_tamper_c2hx_rejects_parallel",
+      "rejected": true
+    },
+    {
+      "name": "t1_tamper_csx_rejects_parallel",
+      "rejected": true
+    },
+    {
+      "name": "t1_tamper_sin_1deg_wrong_value",
+      "rejected": true
+    },
+    {
+      "name": "t1_tamper_fake_group_order_D4h",
+      "rejected": true
+    },
+    {
+      "name": "t1_tamper_domain_avg_nonzero_offdiag",
+      "rejected": true
+    },
+    {
+      "name": "t1_tamper_d4h_d3_dim_not_4",
+      "rejected": true
+    },
+    {
+      "name": "t2_tamper_broken_acoustic_sum_rule",
+      "rejected": true
+    },
+    {
+      "name": "t2_tamper_electronic_eq_ionic_mass",
+      "rejected": true
+    },
+    {
+      "name": "t2_tamper_G_sign_flip_breaks_equality",
+      "rejected": true
+    },
+    {
+      "name": "t2_tamper_42meV_unfrozen_at_20K",
+      "rejected": true
+    },
+    {
+      "name": "t2_tamper_c2_bad_value",
+      "rejected": true
+    },
+    {
+      "name": "t2_tamper_r0_nonzero_berry",
+      "rejected": true
+    },
+    {
+      "name": "t2_tamper_90K_main_vs_SM_mismatch_detected",
+      "rejected": true
+    },
+    {
+      "name": "t3_tamper_p4_tau_s_inv_matches_app",
+      "rejected": true
+    },
+    {
+      "name": "t3_tamper_p4_scoc_matches_app",
+      "rejected": true
+    },
+    {
+      "name": "t3_tamper_eq8_wrong_sign_tau_tilde",
+      "rejected": true
+    },
+    {
+      "name": "t3_tamper_sb_exceeds_half",
+      "rejected": true
+    },
+    {
+      "name": "t3_tamper_cuprate_Gamma_le_1",
+      "rejected": true
+    },
+    {
+      "name": "t3_tamper_cpp_lco_50K_mismatch",
+      "rejected": true
+    },
+    {
+      "name": "t3_tamper_zeta_identity_bad_value",
+      "rejected": true
+    },
+    {
+      "name": "t4_tamper_gauge_invariance_holds",
+      "rejected": true
+    },
+    {
+      "name": "t4_tamper_case_c_not_even",
+      "rejected": true
+    },
+    {
+      "name": "t4_tamper_perturbed_H_breaks_eq62",
+      "rejected": true
+    },
+    {
+      "name": "t4_tamper_unbiased_domain_not_canceling",
+      "rejected": true
+    },
+    {
+      "name": "t4_tamper_case_b_depends_on_eta_tilde",
+      "rejected": true
+    },
+    {
+      "name": "t4_tamper_case_c_non_zero_at_eta0",
+      "rejected": true
+    },
+    {
+      "name": "t5_tamper_skew_cv_beats_sidejump",
+      "rejected": true
+    },
+    {
+      "name": "t5_tamper_pstar_skew_lb_equals_100x",
+      "rejected": true
+    },
+    {
+      "name": "t5_tamper_unscreened_ncco_metal",
+      "rejected": true
+    },
+    {
+      "name": "t5_tamper_fake_fetter_qzpi_equals_qz0",
+      "rejected": true
+    },
+    {
+      "name": "audit_tamper_unchecked_source_rejected",
+      "rejected": true
+    },
+    {
+      "name": "audit_tamper_corrupted_cpp_value_rejected",
+      "rejected": true
+    },
+    {
+      "name": "guard_empty_checks_raises",
+      "rejected": true
+    },
+    {
+      "name": "guard_false_check_fails_aggregate",
+      "rejected": true
+    },
+    {
+      "name": "json_zero_nan_inf_all_outputs",
+      "rejected": true
+    }
+  ],
+  "total_tests": 40
+}

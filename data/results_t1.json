@@ -1,0 +1,2102 @@
+{
+  "all_orders_axis_nogo_rules": {
+    "hz_Bx_rules": {
+      "C2x": {
+        "R_maps_x_to": 1,
+        "eff_sign_B_even": -1,
+        "eff_sign_B_odd": -1,
+        "fac_hz": -1,
+        "forbids_all_B_even_hz_Bx": true,
+        "forbids_all_B_odd_hz_Bx": true
+      },
+      "C2x_prime": {
+        "R_maps_x_to": -1,
+        "eff_sign_B_even": 1,
+        "eff_sign_B_odd": -1,
+        "fac_hz": 1,
+        "forbids_all_B_even_hz_Bx": false,
+        "forbids_all_B_odd_hz_Bx": true
+      },
+      "C2y": {
+        "R_maps_x_to": -1,
+        "eff_sign_B_even": -1,
+        "eff_sign_B_odd": 1,
+        "fac_hz": -1,
+        "forbids_all_B_even_hz_Bx": true,
+        "forbids_all_B_odd_hz_Bx": false
+      },
+      "C2y_prime": {
+        "R_maps_x_to": 1,
+        "eff_sign_B_even": 1,
+        "eff_sign_B_odd": 1,
+        "fac_hz": 1,
+        "forbids_all_B_even_hz_Bx": false,
+        "forbids_all_B_odd_hz_Bx": false
+      },
+      "sig_x": {
+        "R_maps_x_to": 1,
+        "eff_sign_B_even": -1,
+        "eff_sign_B_odd": -1,
+        "fac_hz": -1,
+        "forbids_all_B_even_hz_Bx": true,
+        "forbids_all_B_odd_hz_Bx": true
+      },
+      "sig_x_prime": {
+        "R_maps_x_to": -1,
+        "eff_sign_B_even": 1,
+        "eff_sign_B_odd": -1,
+        "fac_hz": 1,
+        "forbids_all_B_even_hz_Bx": false,
+        "forbids_all_B_odd_hz_Bx": true
+      },
+      "sig_y": {
+        "R_maps_x_to": -1,
+        "eff_sign_B_even": -1,
+        "eff_sign_B_odd": 1,
+        "fac_hz": -1,
+        "forbids_all_B_even_hz_Bx": true,
+        "forbids_all_B_odd_hz_Bx": false
+      },
+      "sig_y_prime": {
+        "R_maps_x_to": 1,
+        "eff_sign_B_even": 1,
+        "eff_sign_B_odd": 1,
+        "fac_hz": 1,
+        "forbids_all_B_even_hz_Bx": false,
+        "forbids_all_B_odd_hz_Bx": false
+      }
+    },
+    "hz_By_rules": {
+      "C2x": {
+        "R_maps_y_to": -1,
+        "eff_sign_B_even": -1,
+        "eff_sign_B_odd": 1,
+        "fac_hz": -1,
+        "forbids_all_B_even_hz_By": true,
+        "forbids_all_B_odd_hz_By": false
+      },
+      "C2x_prime": {
+        "R_maps_y_to": 1,
+        "eff_sign_B_even": 1,
+        "eff_sign_B_odd": 1,
+        "fac_hz": 1,
+        "forbids_all_B_even_hz_By": false,
+        "forbids_all_B_odd_hz_By": false
+      },
+      "C2y": {
+        "R_maps_y_to": 1,
+        "eff_sign_B_even": -1,
+        "eff_sign_B_odd": -1,
+        "fac_hz": -1,
+        "forbids_all_B_even_hz_By": true,
+        "forbids_all_B_odd_hz_By": true
+      },
+      "C2y_prime": {
+        "R_maps_y_to": -1,
+        "eff_sign_B_even": 1,
+        "eff_sign_B_odd": -1,
+        "fac_hz": 1,
+        "forbids_all_B_even_hz_By": false,
+        "forbids_all_B_odd_hz_By": true
+      },
+      "sig_x": {
+        "R_maps_y_to": -1,
+        "eff_sign_B_even": -1,
+        "eff_sign_B_odd": 1,
+        "fac_hz": -1,
+        "forbids_all_B_even_hz_By": true,
+        "forbids_all_B_odd_hz_By": false
+      },
+      "sig_x_prime": {
+        "R_maps_y_to": 1,
+        "eff_sign_B_even": 1,
+        "eff_sign_B_odd": 1,
+        "fac_hz": 1,
+        "forbids_all_B_even_hz_By": false,
+        "forbids_all_B_odd_hz_By": false
+      },
+      "sig_y": {
+        "R_maps_y_to": 1,
+        "eff_sign_B_even": -1,
+        "eff_sign_B_odd": -1,
+        "fac_hz": -1,
+        "forbids_all_B_even_hz_By": true,
+        "forbids_all_B_odd_hz_By": true
+      },
+      "sig_y_prime": {
+        "R_maps_y_to": -1,
+        "eff_sign_B_even": 1,
+        "eff_sign_B_odd": -1,
+        "fac_hz": 1,
+        "forbids_all_B_even_hz_By": false,
+        "forbids_all_B_odd_hz_By": true
+      }
+    }
+  },
+  "all_passed": true,
+  "checks": {
+    "4pmpmpm_forbids_planar_B_odd": true,
+    "all_32_group_orders_exact": true,
+    "all_orders_By_rules_verified": true,
+    "all_orders_c2x_forbids_B_odd_Bx": true,
+    "all_orders_c2y_allows_B_odd_Bx": true,
+    "all_orders_sigx_forbids_B_odd_Bx": true,
+    "all_orders_sigy_allows_B_odd_Bx": true,
+    "c2_110_allows_both_planar": true,
+    "c2_x_allows_perp_only": true,
+    "c2_y_allows_parallel_only": true,
+    "c2h_110_allows_both_planar": true,
+    "c2h_x_allows_perp_only": true,
+    "c2h_y_allows_parallel_only": true,
+    "c2h_z_forbids_both_planar": true,
+    "cs_x_forbids_parallel_allows_perp": true,
+    "cs_y_allows_parallel_forbids_perp": true,
+    "d2h_d1_dim_3": true,
+    "d2h_forbids_planar_d1_d3_d5": true,
+    "d4h_c3_standard_axis_forbids_d1_planar": true,
+    "d4h_d1_dim_2": true,
+    "d4h_d3_dim_5": true,
+    "d4h_d3_hz_has_zero_planar_terms": true,
+    "d4h_domain_avg_cancels_planar": true,
+    "d4h_forbids_planar_d1_d3_d5": true,
+    "misalign_1deg_excluded_eu_p21": true,
+    "misalign_1deg_excluded_ncco_a": true,
+    "misalign_1deg_excluded_ncco_b": true,
+    "mpmpm_allows_spontaneous_hz": true
+  },
+  "crystal_32_groups": {
+    "C1": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "a1",
+          "a2"
+        ],
+        [
+          "a3",
+          "a4",
+          "a5"
+        ],
+        [
+          "a6",
+          "a7",
+          "a8"
+        ]
+      ],
+      "d1_dim": 9,
+      "d1_hz_Bx": true,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 30,
+      "d3_hz_Bx": true,
+      "d3_hz_By": true,
+      "d3_hz_Bz": true,
+      "expected_order": 1,
+      "order": 1
+    },
+    "C2": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "a2",
+          "a3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 2,
+      "order": 2
+    },
+    "C2h": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "a2",
+          "a3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 4,
+      "order": 4
+    },
+    "C2v": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 4,
+      "order": 4
+    },
+    "C3": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "-a0",
+          "0"
+        ],
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 10,
+      "d3_hz_Bx": true,
+      "d3_hz_By": true,
+      "d3_hz_Bz": true,
+      "expected_order": 3,
+      "order": 3
+    },
+    "C3h": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "-a0",
+          "0"
+        ],
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 6,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 6,
+      "order": 6
+    },
+    "C3v": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 6,
+      "d3_hz_Bx": true,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 6,
+      "order": 6
+    },
+    "C4": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "-a0",
+          "0"
+        ],
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 8,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 4,
+      "order": 4
+    },
+    "C4h": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "-a0",
+          "0"
+        ],
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 8,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 8,
+      "order": 8
+    },
+    "C4v": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 8,
+      "order": 8
+    },
+    "C6": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "-a0",
+          "0"
+        ],
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 6,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 6,
+      "order": 6
+    },
+    "C6h": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "-a0",
+          "0"
+        ],
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 6,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 12,
+      "order": 12
+    },
+    "C6v": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 4,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 12,
+      "order": 12
+    },
+    "Ci": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "a1",
+          "a2"
+        ],
+        [
+          "a3",
+          "a4",
+          "a5"
+        ],
+        [
+          "a6",
+          "a7",
+          "a8"
+        ]
+      ],
+      "d1_dim": 9,
+      "d1_hz_Bx": true,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 30,
+      "d3_hz_Bx": true,
+      "d3_hz_By": true,
+      "d3_hz_Bz": true,
+      "expected_order": 2,
+      "order": 2
+    },
+    "Cs": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "a2",
+          "a3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 2,
+      "order": 2
+    },
+    "D2": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 4,
+      "order": 4
+    },
+    "D2d": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 8,
+      "order": 8
+    },
+    "D2h": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 8,
+      "order": 8
+    },
+    "D3": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 6,
+      "d3_hz_Bx": false,
+      "d3_hz_By": true,
+      "d3_hz_Bz": true,
+      "expected_order": 6,
+      "order": 6
+    },
+    "D3d": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 6,
+      "d3_hz_Bx": false,
+      "d3_hz_By": true,
+      "d3_hz_Bz": true,
+      "expected_order": 12,
+      "order": 12
+    },
+    "D3h": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 4,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 12,
+      "order": 12
+    },
+    "D4": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 8,
+      "order": 8
+    },
+    "D4h": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 16,
+      "order": 16
+    },
+    "D6": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 4,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 12,
+      "order": 12
+    },
+    "D6h": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 4,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 24,
+      "order": 24
+    },
+    "O": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a0"
+        ]
+      ],
+      "d1_dim": 1,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 2,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 24,
+      "order": 24
+    },
+    "Oh": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a0"
+        ]
+      ],
+      "d1_dim": 1,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 2,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 48,
+      "order": 48
+    },
+    "S4": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "-a0",
+          "0"
+        ],
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 8,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 4,
+      "order": 4
+    },
+    "S6": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "-a0",
+          "0"
+        ],
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 10,
+      "d3_hz_Bx": true,
+      "d3_hz_By": true,
+      "d3_hz_Bz": true,
+      "expected_order": 6,
+      "order": 6
+    },
+    "T": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a0"
+        ]
+      ],
+      "d1_dim": 1,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 3,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 12,
+      "order": 12
+    },
+    "Td": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a0"
+        ]
+      ],
+      "d1_dim": 1,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 2,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 24,
+      "order": 24
+    },
+    "Th": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a0"
+        ]
+      ],
+      "d1_dim": 1,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 3,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "d3_hz_Bz": true,
+      "expected_order": 24,
+      "order": 24
+    }
+  },
+  "cuprate_magnetic_point_groups": {
+    "2'": {
+      "d0_dim": 2,
+      "d0_hz_exprs": [
+        "1"
+      ],
+      "d0_spont_hz": true,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "a2"
+        ],
+        [
+          "0",
+          "a3",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": true,
+      "description": "Single antiunitary C2' || x (M_y, M_z allowed)",
+      "order": 2
+    },
+    "2'/m": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "a2",
+          "a3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Monoclinic canted (C2' || z, sig_z) \u2014 M_x/M_y allowed",
+      "order": 4
+    },
+    "2'/m'": {
+      "d0_dim": 2,
+      "d0_hz_exprs": [
+        "1"
+      ],
+      "d0_spont_hz": true,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "a2"
+        ],
+        [
+          "0",
+          "a3",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": true,
+      "description": "Monoclinic (C2' || x, sig_x') \u2014 planar M_y/M_z allowed",
+      "order": 4
+    },
+    "2/m'": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "a2",
+          "a3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Monoclinic ME (C2 || z, INV') \u2014 PT-symmetric",
+      "order": 4
+    },
+    "4'/m'm'm": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Tetragonal noncollinear/altermagnetic candidate (no M(0))",
+      "order": 16
+    },
+    "4'/mmm'": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Tetragonal type-III AFM with C4' and sig_z'",
+      "order": 16
+    },
+    "4/m'm'm'": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Tetragonal magnetoelectric (P,T-broken, PT-preserved)",
+      "order": 16
+    },
+    "4/mm'm'": {
+      "d0_dim": 1,
+      "d0_hz_exprs": [
+        "1"
+      ],
+      "d0_spont_hz": true,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Tetragonal FM M_c (h_z(0) allowed)",
+      "order": 16
+    },
+    "4/mmm1'": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Paramagnetic tetragonal (NCCO, Eu-LSCO, SCOC T>T_N)",
+      "order": 32
+    },
+    "m'": {
+      "d0_dim": 2,
+      "d0_hz_exprs": [
+        "1"
+      ],
+      "d0_spont_hz": true,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "a1"
+        ],
+        [
+          "0",
+          "a2",
+          "0"
+        ],
+        [
+          "a3",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": true,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": true,
+      "d3_hz_By": false,
+      "description": "Single antiunitary mirror sig_y' (M_x, M_z allowed)",
+      "order": 2
+    },
+    "m'm'm": {
+      "d0_dim": 1,
+      "d0_hz_exprs": [
+        "1"
+      ],
+      "d0_spont_hz": true,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Orthorhombic canted AFM allowing weak FM M_c (e.g. LCO single layer)",
+      "order": 8
+    },
+    "m'mm": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Collinear AFM, spins along a (h_x(0) allowed)",
+      "order": 8
+    },
+    "mm'm": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Collinear AFM, spins along b (h_y(0) allowed)",
+      "order": 8
+    },
+    "mmm'": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Collinear AFM, spins along c (h_z(0) allowed)",
+      "order": 8
+    },
+    "mmm1'": {
+      "d0_dim": 0,
+      "d0_hz_exprs": [],
+      "d0_spont_hz": false,
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "description": "Paramagnetic orthorhombic (LCO T>T_N, YBCO)",
+      "order": 16
+    }
+  },
+  "d2h_d5_summary": {
+    "allows_hz_Bx": false,
+    "allows_hz_By": false,
+    "allows_hz_Bz": true,
+    "dim": 18,
+    "hz_terms": [
+      "Bx**4*Bz",
+      "Bx**2*By**2*Bz",
+      "Bx**2*Bz**3",
+      "By**4*Bz",
+      "By**2*Bz**3",
+      "Bz**5"
+    ]
+  },
+  "d4h_d5_summary": {
+    "allows_hz_Bx": false,
+    "allows_hz_By": false,
+    "allows_hz_Bz": true,
+    "dim": 10,
+    "hz_terms": [
+      "Bx**2*By**2*Bz",
+      "Bz*(Bx**4 + By**4)",
+      "Bz**3*(Bx**2 + By**2)",
+      "Bz**5"
+    ]
+  },
+  "domain_averaging_theorem": {
+    "c2h_x_plus_c4_twin_chi": [
+      [
+        "a*f1 + b*f2",
+        "0",
+        "-d*f2"
+      ],
+      [
+        "0",
+        "a*f2 + b*f1",
+        "d*f1"
+      ],
+      [
+        "-e*f2",
+        "e*f1",
+        "c*(f1 + f2)"
+      ]
+    ],
+    "d4h_averaged_chi": [
+      [
+        "x0/2 + x4/2",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "x0/2 + x4/2",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "x8"
+      ]
+    ],
+    "d4h_orbit_order": 16,
+    "equal_4domain_avg_zero": true,
+    "inplane_diagonal_equal": true,
+    "off_diag_identically_zero": true,
+    "twin_zx_from_zy_ratio": "-f2/f1"
+  },
+  "in_plane_oriented_subgroups": {
+    "C2_110": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "a0",
+          "-a2"
+        ],
+        [
+          "a0",
+          "a1",
+          "a2"
+        ],
+        [
+          "-a3",
+          "a3",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": true,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": true,
+      "d3_hz_By": true,
+      "order": 2
+    },
+    "C2_x": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "a2"
+        ],
+        [
+          "0",
+          "a3",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": true,
+      "order": 2
+    },
+    "C2_y": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "a1"
+        ],
+        [
+          "0",
+          "a2",
+          "0"
+        ],
+        [
+          "a3",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": true,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": true,
+      "d3_hz_By": false,
+      "order": 2
+    },
+    "C2h_110": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "a0",
+          "-a2"
+        ],
+        [
+          "a0",
+          "a1",
+          "a2"
+        ],
+        [
+          "-a3",
+          "a3",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": true,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": true,
+      "d3_hz_By": true,
+      "order": 4
+    },
+    "C2h_x": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "a2"
+        ],
+        [
+          "0",
+          "a3",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": true,
+      "order": 4
+    },
+    "C2h_y": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "a1"
+        ],
+        [
+          "0",
+          "a2",
+          "0"
+        ],
+        [
+          "a3",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": true,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": true,
+      "d3_hz_By": false,
+      "order": 4
+    },
+    "C2h_z": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "a1",
+          "0"
+        ],
+        [
+          "a2",
+          "a3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "order": 4
+    },
+    "C2v_x": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "order": 4
+    },
+    "C2v_y": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "order": 4
+    },
+    "C2v_z": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "order": 4
+    },
+    "Cs_110": {
+      "d1_chi_mask": [
+        [
+          "a1",
+          "a0",
+          "-a2"
+        ],
+        [
+          "a0",
+          "a1",
+          "a2"
+        ],
+        [
+          "-a3",
+          "a3",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": true,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": true,
+      "d3_hz_By": true,
+      "order": 2
+    },
+    "Cs_x": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "a2"
+        ],
+        [
+          "0",
+          "a3",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": false,
+      "d1_hz_By": true,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": false,
+      "d3_hz_By": true,
+      "order": 2
+    },
+    "Cs_y": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "a1"
+        ],
+        [
+          "0",
+          "a2",
+          "0"
+        ],
+        [
+          "a3",
+          "0",
+          "a4"
+        ]
+      ],
+      "d1_dim": 5,
+      "d1_hz_Bx": true,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 16,
+      "d3_hz_Bx": true,
+      "d3_hz_By": false,
+      "order": 2
+    },
+    "D2h": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a2"
+        ]
+      ],
+      "d1_dim": 3,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 9,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "order": 8
+    },
+    "D4h": {
+      "d1_chi_mask": [
+        [
+          "a0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "a0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "a1"
+        ]
+      ],
+      "d1_dim": 2,
+      "d1_hz_Bx": false,
+      "d1_hz_By": false,
+      "d1_hz_Bz": true,
+      "d3_dim": 5,
+      "d3_hz_Bx": false,
+      "d3_hz_By": false,
+      "order": 16
+    }
+  },
+  "misalignment_bound_80dps": {
+    "delta_theta_deg_max_paper": 1.0,
+    "eu_lsco_p021_15T_6K": {
+      "conservative_exclusion": 22.002696383443272,
+      "exclusion_factor_vs_sin1deg": 27.50337047930409,
+      "kappa_xy_over_T_H_a_mWK2m_approx": -0.6,
+      "kappa_xy_over_T_H_c_mWK2m_approx": -1.25,
+      "ratio_a_over_c_approx": 0.48,
+      "required_tilt_deg_if_linear": 28.6854020141189
+    },
+    "ncco_x004_15T": {
+      "conservative_exclusion_a": 62.210004655568774,
+      "conservative_exclusion_b": 14.733948471055761,
+      "exceeds_conv_H_a_unexplainable_by_any_tilt": true,
+      "exclusion_factor_vs_sin1deg_a": 77.76250581946097,
+      "exclusion_factor_vs_sin1deg_b": 18.417435588819703,
+      "kappa_xy_H_a_WmK_approx": -1.9,
+      "kappa_xy_H_b_WmK_approx": -0.45,
+      "kappa_xy_H_c_WmK_approx": -1.4,
+      "ratio_a_over_c_approx": 1.3571428571428572,
+      "ratio_b_over_c_approx": 0.32142857142857145,
+      "required_tilt_deg_b_if_linear": 18.7493408470188
+    },
+    "plot_readings_note": "Approximate peak readings from rendered PNGs of arXiv:2310.07696v2 Fig. 3(c) and Fig. 4(c); conservative -20% ratio factor checked.",
+    "sin_1deg": 0.01745240643728351,
+    "sin_1deg_80dps_prefix": "0.0174524064372835128194189785163",
+    "sin_1deg_cu": 5.315767226676434e-06,
+    "sin_1deg_sq": 0.000304586490452135
+  },
+  "planar_parallel_allowed_d1_standard_setting": [
+    "C1",
+    "Ci"
+  ],
+  "planar_parallel_allowed_d3_standard_setting": [
+    "C1",
+    "C3",
+    "C3v",
+    "Ci",
+    "S6"
+  ],
+  "planar_perp_allowed_d1_standard_setting": [
+    "C1",
+    "Ci"
+  ],
+  "planar_perp_allowed_d3_standard_setting": [
+    "C1",
+    "C3",
+    "Ci",
+    "D3",
+    "D3d",
+    "S6"
+  ],
+  "source_arxiv": "2310.07696v2",
+  "theorem": "T1_planar_THE_onsager_casimir_selection_rules"
+}

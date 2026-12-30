@@ -1,0 +1,109 @@
+{
+  "all_passed": true,
+  "audit_type": "dynamic_python_cpp17_primary_source_crosscheck",
+  "checks": {
+    "all_sources_checked_dynamically": true,
+    "cpp_t1_d4h_orbit_zero": true,
+    "cpp_t1_sin1_matches_arb": true,
+    "cpp_t2_lieb_N48_matches_py": true,
+    "cpp_t2_lieb_converged_96_144": true,
+    "cpp_t3_lco_scoc_match_gl128": true,
+    "cpp_t4_kdis_matches_gl128": true,
+    "cpp_t5_screening_matches_arb": true,
+    "t1_passed": true,
+    "t2_passed": true,
+    "t3_passed": true,
+    "t4_passed": true,
+    "t5_passed": true
+  },
+  "cross_check_metrics": {
+    "t2_N48_max_rel_diff_py_vs_cpp": 6.130423744681457e-10,
+    "t2_N96_to_N144_by_T": {
+      "15": 5.255548649774654e-07,
+      "20": 4.954948267892523e-07,
+      "22": 4.633571191765191e-07,
+      "25": 4.1946932191115467e-07,
+      "45": 2.872983793113374e-07,
+      "70": 2.3775223073506526e-07,
+      "90": 1.9890835616022263e-07
+    },
+    "t2_N96_to_N144_max_rel_diff_cpp": 5.255548649774654e-07,
+    "t3_gl128_vs_mpmath_lco_20K_kxx": 1.4844848448079653e-16,
+    "t3_gl128_vs_mpmath_lco_50K_rhoH_inv": 1.482432149097307e-15,
+    "t4_gl128_vs_N96_max_rel_diff": 8.788893021611841e-06
+  },
+  "sources": [
+    {
+      "arxiv": "2007.05088v1",
+      "checked_by_calculation": true,
+      "citation": "Boulanger et al., Nat. Commun. 11, 5325 (2020) [Card source #1]",
+      "inspected_artifact": "Table I (p. 20 PNG), Figs. 1-5",
+      "metric": 0.012500000000000011,
+      "tol": 0.025
+    },
+    {
+      "arxiv": "2003.00111v2",
+      "checked_by_calculation": true,
+      "citation": "Grissonnanche et al., Nat. Phys. 16, 1108 (2020) [Card source #2]",
+      "inspected_artifact": "p. 2 PNG, p. 13 text (|kappa_zy/T| < 0.01 mW/K^2 m, rho_zz/rho_xx ~ 250)",
+      "metric": 17.122473246135552,
+      "tol": 20.0
+    },
+    {
+      "arxiv": "2207.02240v3",
+      "checked_by_calculation": true,
+      "citation": "Lyu & Witczak-Krempa (2023) [Card source #3]",
+      "inspected_artifact": "p. 2 Fig. 1 PNG, p. 4 Eq. (8) PNG, p. 7 Eqs. (A4)-(A11), pp. 8-9 Eqs. (A12)-(A28) PNG",
+      "metric": 1.482432149097307e-15,
+      "tol": 1e-10
+    },
+    {
+      "arxiv": "2310.07696v2",
+      "checked_by_calculation": true,
+      "citation": "Chen et al., Phys. Rev. X 14, 011011 (2024)",
+      "inspected_artifact": "p. 4 Fig. 3(c) PNG, p. 5 Fig. 4(c) PNG, Methods (1 deg misalignment)",
+      "metric": 5.963842804867041e-16,
+      "tol": 1e-14
+    },
+    {
+      "arxiv": "2310.15892v2",
+      "checked_by_calculation": true,
+      "citation": "Boulanger, Chen et al., Phys. Rev. B (2025) [Already settled #3]",
+      "inspected_artifact": "p. 3 Fig. 2 PNG, p. 4 Fig. 3 PNG",
+      "metric": 1.973611757861343e-15,
+      "tol": 1e-12
+    },
+    {
+      "arxiv": "2505.09741v2",
+      "checked_by_calculation": true,
+      "citation": "Mangeolle & Knolle (Dec 2025)",
+      "inspected_artifact": "Eqs. (1)-(2), (32), (58)-(66), Appendix G Eqs. (G1)-(G4)",
+      "metric": 8.788893021611841e-06,
+      "tol": 0.001
+    },
+    {
+      "arxiv": "2602.21438v2",
+      "checked_by_calculation": true,
+      "citation": "Wang et al. (Nov 2026)",
+      "inspected_artifact": "p. 11 Fig. 7(c) PNG + crop, p. 29 SM Eqs. (S15)-(S19) & Fig. S11-S12 text PNG",
+      "metric": 6.130423744681457e-10,
+      "tol": 1e-08
+    },
+    {
+      "arxiv": "2604.03644v2",
+      "checked_by_calculation": true,
+      "citation": "Guo, Li, Subedi, Zhu & Behnia (Sep 2026)",
+      "inspected_artifact": "p. 5 Eq. (3) PNG, p. 6 Table I & Eq. (4) PNG",
+      "metric": 0.0,
+      "tol": 1e-12
+    },
+    {
+      "arxiv": "2607.21157v1",
+      "checked_by_calculation": true,
+      "citation": "Wu, Tsui, Loh, Lee et al. (Jul 2026)",
+      "inspected_artifact": "pp. 1-4 text (w_xy power laws: LCO T^-1, STO T^-2, LSCO log(1/T))",
+      "metric": 0.0,
+      "tol": 1e-12
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.out
+*.err
+*.pdf
+*.tex
+.DS_Store
+logs/

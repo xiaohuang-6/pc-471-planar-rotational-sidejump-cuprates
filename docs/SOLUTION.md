@@ -1,0 +1,129 @@
+# Certified Partial Results Toward PC-471: Symmetry Selection Rules, Rotational Phonons, Boltzmann Thermal Hall Resistivity, Bosonic Side-Jump, and Cross-Compound Screening in Cuprate Mott Insulators
+
+## 1. Scope and Boundary Against Prior Submissions
+
+This document presents **five certified, assumption-explicit partial results** toward OpenRSI Physics Commons problem **PC-471** (`PC-000471`): *"Microscopic origin of the phonon thermal Hall response of cuprate Mott insulators."* It does **not** claim to solve PC-471 completely; identifying the microscopic coupling generating the universal negative sign, magnitudes across undoped and doped cuprates, planar response, and `p* = 0.23` pseudogap jump remains **open**.
+
+Prior Physics Commons submissions checked on 2026-12-29:
+- **Issue `#9930`** (OPEN, `needs-changes`): clean 2D AFM magnon–phonon skew scattering (`arXiv:2206.06183`), side-jump Models A/B (`arXiv:2201.11681`) on undoped LCO/NCO/SCOC, and multi-cell DM + mass-contrast $T$-matrices.
+- **Issue `#11870`** (CLOSED, `accepted`, Grade B): charged-defect Lorentz bounds (`arXiv:2106.13889`), adiabatic BO nuclear-mass audits (`arXiv:2408.01671`, `arXiv:2507.22436`, `arXiv:2606.01876`), 3-level dipolar skew scattering (`arXiv:2109.12117`), side-jump Model C and NCCO/iridate ceilings, single-$\tau$ magnetothermal–curvature–unitarity inequality, and constant-$\eta$ tetragonal QZS/Faraday bounds.
+
+All five theorems below have **zero overlap** with `#9930` and `#11870`.
+
+---
+
+## 2. Theorem 1 — Exact Onsager–Casimir Selection Rules & Misalignment Bounds for the Planar Phonon Thermal Hall Effect (`arXiv:2310.07696v2`)
+
+### 2.1 Formulation and Exact Axial Transformation Law
+
+By Onsager–Casimir reciprocity $\kappa_{ij}(-\mathbf{B}) = \kappa_{ji}(\mathbf{B})$, the $\mathbf{B}$-odd antisymmetric thermal conductivity tensor is uniquely parameterized by the axial Hall vector $h_k(\mathbf{B}) = \frac{1}{2}\epsilon_{kij}\kappa_{ij}^{\mathrm{odd}}(\mathbf{B})$ with $h_k(-\mathbf{B}) = -h_k(\mathbf{B})$. Because both $\mathbf{h}$ and $\mathbf{B}$ are **axial** vectors (invariant under spatial inversion $I = -\mathbb{I}_3$, since $\det(I)\,I = +\mathbb{I}_3$), a magnetic point-group element $(R, t)$ ($t = +1$ unitary, $t = -1$ antiunitary $\mathcal{T} R$) imposes:
+$$\mathbf{h}(\mathbf{B}) = t \det(R)\, R\, \mathbf{h}\!\left(t \det(R)\, R^\top \mathbf{B}\right).$$
+For every **odd** homogeneous degree $d$ of $\mathbf{h}(\mathbf{B})$, the two factors of $t$ cancel identically ($\mathbf{h}(-\mathbf{v}) = -\mathbf{h}(\mathbf{v})$), so all odd-order $\mathbf{B}$-responses depend only on the parent unitary axial representation. For $d = 0$ (spontaneous zero-field anomalous thermal Hall effect), $t$ survives and distinguishes magnetic groups (e.g., canted-AFM `m'm'm` allows $h_z(0) \neq 0$) from grey groups (`4/mmm1'`, `mmm1'`).
+
+### 2.2 Exact Classification & All-Orders No-Go Rules
+
+Exact rational-arithmetic SymPy nullspace projection (`scripts/prove_theorem_1.py`, `28/28` checks):
+- **Standard-setting 32 crystallographic grey groups:** At linear order ($d = 1$), **only** `C1` and `Ci` allow either planar-parallel $h_z(B_x,0,0)$ or planar-perpendicular $h_z(0,B_y,0)$. At cubic order ($d = 3$), planar-parallel $h_z(B_x,0,0)$ opens in `C1`, `Ci`, `C3`, `S6`, `C3v`; planar-perpendicular $h_z(0,B_y,0)$ opens in `C1`, `Ci`, `C3`, `S6`, `D3`, `D3d`.
+- **High-symmetry cuprate groups:** `D4h` (`I4/mmm`: NCCO, Eu-LSCO, Nd-LSCO, SCOC) has invariant dimensions `(d=1: 2, d=3: 5, d=5: 10)` and `D2h` (`Bmab`/`Pmmm`: LCO, YBCO) has `(d=1: 3, d=3: 9, d=5: 18)` — both yield **identically zero** $h_z(B_x,0,0)$ and $h_z(0,B_y,0)$ at $d = 1, 3, 5$. In fact, any group containing $C_{2x}$ or $\sigma_x$ maps $(B_x,0,0) \mapsto (+B_x,0,0)$ and $h_z \mapsto -h_z$, forbidding planar-parallel $h_z(B_x,0,0)$ to **all odd orders in $B_x$**; analogously, $C_{2y}$ or $\sigma_y$ forbids planar-perpendicular $h_z(0,B_y,0)$ to all odd orders in $B_y$.
+- **In-plane oriented low-symmetry subgroups:**
+  - `C2_x`, `Cs_x`, `C2h_x`: forbid `H // a` ($h_z(B_x)=0$), allow `H // b` ($h_z(B_y)=\chi_{zy} B_y$).
+  - `C2_y`, `Cs_y`, `C2h_y`: allow `H // a` ($h_z(B_x)=\chi_{zx} B_x$), forbid `H // b` ($h_z(B_y)=0$).
+  - `C2_110`, `Cs_110`, `C2h_110`: allow both, locked to exact **equal magnitude and opposite sign** ($\chi_{zx} = -\chi_{zy}$).
+  - `C2h_z`, `C2v_x`, `C2v_y`, `C2v_z`: forbid both.
+- **Cuprate magnetic point groups:** `4/mmm1'`, `mmm1'`, `m'mm`, `mm'm`, `mmm'`, `4'/m'm'm`, `4/m'm'm'`, `4'/mmm'`, `4/mm'm'`, `2/m'`, `2'/m` all forbid both planar-parallel and planar-perpendicular $\mathbf{B}$-odd components at $d = 1$ (and $d = 3$). Only `m'm'm` (canted LCO), `4/mm'm'`, `2'`, `2'/m'`, and `m'` allow spontaneous $h_z(0) \neq 0$, while `2'`, `2'/m'`, `m'` (monoclinic/lower) allow linear planar-perpendicular $h_z(B_y)$.
+
+### 2.3 Domain-Averaging Cancellation & `1 deg` Misalignment Exclusion
+
+1. **Exact $D_{4h}$-orbit average:** Averaging an arbitrary $3\times 3$ linear susceptibility $\chi^{(1)}$ over all 16 elements of $D_{4h}$ annihilates every off-diagonal component identically (`C++17` cross-check max off-diagonal `< 1e-15`), leaving $\mathrm{diag}(\alpha_\perp, \alpha_\perp, \alpha_\parallel)$. Hence unbiased random local defects or equal-population structural twins **cannot** generate a macroscopic linear-in-$B$ planar $\kappa_{xy}$; either a global population imbalance $\Delta f \neq 0$ (breaking $C_{2x}$/$\sigma_x$) or field-trained magnetic/chiral domain switching (giving a hysteretic/odd-in-$\mathrm{sgn}(B_x)$ component) is required.
+2. **Experimental misalignment bound (`arXiv:2310.07696v2` Methods: $|\delta\theta| \le 1^\circ$):** With 80-dps Arb $\sin(1^\circ) = 0.01745240643728351\ldots$ (and $\sin^2 1^\circ = 3.046\times 10^{-4}$, $\sin^3 1^\circ = 5.316\times 10^{-6}$), approximate peak readings from visually inspected PNGs of Figs. 3(c) and 4(c) give:
+   - `NCCO x = 0.04` (15 T, Fig. 3(c)): $|\kappa_{xy}(H\parallel a)| \approx 1.9$, $|\kappa_{xy}(H\parallel b)| \approx 0.45$, $|\kappa_{xy}(H\parallel c)| \approx 1.4\,\mathrm{W/(K\,m)}$ — ratios `1.36` (`77.8x` above $\sin 1^\circ$; conservative `-20%`: `62.2x`; **exceeds $1.0$, impossible from any linear tilt**) and `0.321` (`18.4x`; conservative: `14.7x`; requires $18.7^\circ$ tilt). Moreover, $|H\parallel a|/|H\parallel b| \approx 4.2$ with **same** negative sign contradicts a single `C2h_110` domain ($\chi_{zx} = -\chi_{zy}$).
+   - `Eu-LSCO p = 0.21` (15 T, ~6 K, Fig. 4(c)): $|\kappa_{xy}(H\parallel a)/T| \approx 0.60$ vs $|\kappa_{xy}(H\parallel c)/T| \approx 1.25\,\mathrm{mW/(K^2\,m)}$ — ratio `0.48` (`27.5x`; conservative: `22.0x`; requires $28.7^\circ$ tilt).
+
+---
+
+## 3. Theorem 2 — Audit of Magnetism-Activated Rotational Phonons (`arXiv:2602.21438v2`) & Minimal 2D $\mathrm{CuO}_2$ Lieb-Lattice Analysis
+
+### 3.1 Electronic-vs-Ionic Gyrotropic Calibration & Internal Consistency
+
+From exact SI 2019 / CODATA 2022 constants in 80-dps Arb (`scripts/prove_theorem_2.py`, `16/16` checks):
+- `arXiv:2602.21438v2` Eq. (S16) gives $B_{\mathrm{eff}} = \frac{h}{g\mu_B} r = 35.7239\,r_{\mathrm{THz}}$ ($g = 2$), reproduced exactly to `35.7238676 T/THz` ($B_{\mathrm{eff}} = 15.004\,\mathrm{T}$ at $r = 0.42\,\mathrm{THz} = 1.7370\,\mathrm{meV}$).
+- However, in the ionic equation of motion $(D(\mathbf{q}) - \omega^2\mathbb{I} - 2i\omega G)\mathbf{e} = 0$, the bare ionic Lorentz matrix element is $G_{xy} = Z^*_{\mathrm{Cu}} e B / (2 M_{\mathrm{Cu}})$, i.e., $r_{\mathrm{ion}} = G_{xy}/(2\pi) = Z^*_{\mathrm{Cu}} e B / (4\pi M_{\mathrm{Cu}})$. SymPy proves the exact ratio $r_{\mathrm{elec}}/r_{\mathrm{ion}} = 2 M_{\mathrm{Cu}} / (|Z^*_{\mathrm{Cu}}| m_e)$:
+  - $Z^* = 1$: $r_{\mathrm{ion}} = 1.812\times 10^{-6}\,\mathrm{THz}$ (mismatch **`2.317×10⁵×`**)
+  - $Z^* = 2$: $r_{\mathrm{ion}} = 3.625\times 10^{-6}\,\mathrm{THz}$ (mismatch **`1.158×10⁵×`**)
+  - $Z^* = 3$: $r_{\mathrm{ion}} = 5.437\times 10^{-6}\,\mathrm{THz}$ (mismatch **`7.725×10⁴×`**)
+  - $Z^* = 4$: $r_{\mathrm{ion}} = 7.250\times 10^{-6}\,\mathrm{THz}$ (mismatch **`5.793×10⁴×`**)
+- Scaling `arXiv:2602.21438v2`'s own reported `50 K` value ($-1.47\,\mathrm{mW/(K\,m)}$ at $B_{\mathrm{eff}} = 15\,\mathrm{T}$) by $1.158\times 10^5$ yields $|\kappa_{xy}^{\mathrm{bare}}| \approx 1.14\times 10^{-5}\,\mathrm{mW/(K\,m)}$ (`3.38×10⁶×` below LCO `-38.6` and `1.86×10⁷×` below NCO `-212.5 mW/Km`).
+- **Internal discrepancy noted (visual PNG + SM check):** `arXiv:2602.21438v2` main text p. 11 states $\kappa_{xy}/T$ crosses zero near `66 K` and reaches `0.049 mW K^-2 m^-1` at `90 K`, whereas SM p. 29 reports zero crossing in `[70, 75] K` and $\kappa_{xy}(90\,\mathrm{K}) = 3.75\,\mathrm{mW/(K\,m)} \Rightarrow 0.04167\,\mathrm{mW K^{-2} m^{-1}}$ (`+17.6%` discrepancy; cropped Fig. 7(c) PNG confirms the `90 K` dot lies near `0.042` and the `70 K` dot slightly below zero).
+
+### 3.2 Optical Thermal Freeze-Out & Minimal 2D $\mathrm{CuO}_2$ Lieb-Lattice Model
+
+In 80-dps `mpmath`, the Qin–Zhou–Shi weight $c_2(\rho)$ normalized to $c_2(0) = \pi^2/3$ yields at $T = 20\,\mathrm{K}$: `0.2824` (`5 meV`), `0.0435` (`10 meV`), `1.655e-4` (`22 meV`), **`5.112e-9` (`42 meV`)**, **`6.893e-11` (`50 meV`)**, and **`1.904e-14` (`65 meV`)**. Thus at $T = 15\text{–}25\,\mathrm{K}$ the high-energy 42–66 meV oxygen rotational modes are exponentially frozen out by `10⁸–10¹⁴×` in any harmonic intrinsic Berry-curvature sum; low-$T$ intrinsic transport is overwhelmingly acoustic.
+
+In a minimal 2D $\mathrm{CuO}_2$ Lieb-lattice harmonic model (`Cu, O_x, O_y`; acoustic sum rule error `1.53e-16`; non-Hermitian Kubo vs finite-difference projector error `2.40e-9`; pointwise $\sum_{n=1}^{12}\Omega_n = -1.67\times 10^{-16}$; TRS $r=0$ curvature `< 1e-12`; staggered $O_x/O_y$ gyrotropic coupling gives exact zero $\kappa_{xy}$):
+- At $r = 0.42\,\mathrm{THz} = 1.737\,\mathrm{meV}$: `N = 48` Python agrees with independent ISO C++17 to `6.13e-10`; C++17 `N = 96 -> 144` converges to **`5.26e-7`** (`-4.0154 mW/Km` at `20 K`, `-9.6656` at `45 K`, `-14.7056` at `90 K`).
+- **Non-perturbative acoustic-gap finding:** Because $r = 1.737\,\mathrm{meV}$ opens a $\sim 2\,\mathrm{meV}$ gap between the lowest acoustic modes near $\Gamma$, it lies deep in the nonlinear regime — at `20 K`, $\kappa_{xy}(r_{\mathrm{paper}})$ is only **`4.40%`** of $100\,\kappa_{xy}(0.01\,r_{\mathrm{paper}})$, while perturbative $0.01\,r_{\mathrm{paper}}$ scales linearly down to $r_{\mathrm{ion}}(Z^*=2)$ to **`0.64%`** (`kappa_xy(r_ion, 20 K) = -7.98e-4 mW/Km`, still `4.8×10⁴×` below LCO even without 3D/optical cancellation).
+- **Unexcluded:** A strongly exchange-enhanced *effective* gyrotropic coupling $r_{\mathrm{eff}} \gg r_{\mathrm{ion}}$ ($B_{\mathrm{eff}} \gg 15\,\mathrm{T}$, as SM p. 29 notes) or extrinsic skew scattering of acoustic phonons off fluctuating spin textures coupled to rotational modes.
+
+---
+
+## 4. Theorem 3 — Boltzmann Scaling of $\rho_H^{-1}(T)$ (`arXiv:2207.02240v3`) & Universal `W_perp/B` Test (`arXiv:2604.03644v2`, `arXiv:2607.21157v1`)
+
+### 4.1 Audit of `arXiv:2207.02240v3` (Card Source #3)
+
+Using 80-dps Arb and 50-dps adaptive `mpmath.quad` cross-checked against 128-point composite Gauss–Legendre in ISO C++17 (relative error `1.48e-16` on LCO `20 K` $\kappa_{xx}$ and `1.48e-15` on `50 K` $\rho_H^{-1}$):
+1. **12-order-of-magnitude exponent error on p. 4:** Main text quotes $\tau_s^{-1} = 1.7\times 10^{-6}\,\mathrm{s}^{-1}$ (LCO) and $2.7\times 10^{-6}\,\mathrm{s}^{-1}$ (SCOC), whereas Appendix A Eqs. (A10)–(A11) give $-0.64\times 10^6\,\mathrm{s}^{-1}$ and $-2.7\times 10^6\,\mathrm{s}^{-1}$ (verified from $\tau_s^{-1} = (v/L)\bar{\tau}_s^{-1} = -6.374\times 10^5$ and $-2.674\times 10^6\,\mathrm{s}^{-1}$: errors of **`3.75×10¹¹×`** and **`9.90×10¹¹×`**).
+2. **Missing `^2` typo on `v` in printed $\kappa_0$:** Dimensional analysis of Eq. (A1) requires $\kappa_0 = k_B(k_B\Theta_D)^3 L / (6\pi^2 v^2 \hbar^3)$, giving `68,457 W/(K m)` (LCO, `0.67%` from printed `6.8e4`) and `15,458 W/(K m)` (SCOC, `1.70%` from printed `1.52e4`). The printed Appendix A formula omits the square on $v$, off by $v = 5200\times$.
+3. **Sign & inversion inconsistency in Eq. (8) / Eq. (A24):** Page 4 defines $\tilde{\tau}_s^{-1} = \frac{e}{4}\frac{\tau_s^{-1}}{v/L}$ and omits the minus sign on $\kappa_{xx}^2/\kappa_{xy} = \kappa_L \tilde{\tau}_s t$; p. 9 writes $\tilde{\tau}_s = \frac{e}{4}\bar{\tau}_s^{-1} = -\frac{e}{4}\frac{\tau_s^{-1}}{v/L}$. SymPy verifies the exact integration-by-parts asymptotic expansion of Eq. (A22)–(A24) (`ibp_rem_deriv = 0`), confirming prefactor $e/4$. Over `30–80 K`, Eq. (8) approximates Eqs. (A4)–(A5) to `13.8%` (LCO) and `3.6%` (SCOC).
+
+### 4.2 Exact General $(p, q)$ Boltzmann Theorem
+
+For $\tau^{-1}(\omega) \propto \omega^p$ ($p < 3$) and $\tau_s^{-1}(\omega) \propto \omega^q$ in 3D Debye acoustics ($T \ll \Theta_D$):
+$$\kappa_{xx} \propto T^{3-p}, \qquad \kappa_{xy} \propto T^{3-2p+q} \implies \rho_H^{-1}(T) = -\frac{\kappa_{xx}^2}{\kappa_{xy}} \propto T^{\,3-q}$$
+with **exact cancellation of $p$** and exact zeta prefactor ratio $\frac{[\Gamma(5-p)\zeta(4-p)]^2}{\Gamma(5-2p+q)\zeta(4-2p+q)}$ (verified to `< 1e-35` for $s = 2,\dots,6$). For a soft dynamical mode with $\tau_s^{-1} \propto T\omega^q$, $\rho_H^{-1} \propto T^{2-q}$. Thus constant $\tau_s^{-1}$ ($q=0$) gives $T^3$ in the true boundary regime — confirmed numerically on `arXiv:2207.02240v3`'s own parameters at `1–2 K`: **`2.990`** (LCO) and **`2.999`** (SCOC) — bending via Rayleigh/Umklapp cutoff to `2.024` / `2.472` at `5–10 K` and `0.806` / `0.955` at `30–80 K`. Comparing `arXiv:2607.21157v1` ($w_{xy} \propto T^{-1}$ in LCO and LSNO-1/3 vs $T^{-2}$ in $\mathrm{SrTiO}_3$ vs $\ln(1/T)$ in LSCO `p=0.06`) therefore reflects distinct effective $q$ indices (or crossover windows), not a single universal power law.
+
+### 4.3 Cuprate Test of `arXiv:2604.03644v2` Eq. (3) and Eq. (4)
+
+Reproducing all 7 reference rows of `arXiv:2604.03644v2` Table I (`Si, Ge, Black P zz/ac, WS2, SiO2, LiNbO3`) matches printed $\tilde{\Gamma} = |W_\perp/B| / (e/uk_B)$ to `0.14%–2.43%`. Applying the identical formula ($u = \frac{1}{2}\rho_M \langle v_s\rangle^2$) to all 7 nonzero cuprate entries of `arXiv:2007.05088v1` Table I yields $\tilde{\Gamma}$ far above unity across the entire sound-speed sweep $\langle v_s\rangle \in [3.0, 5.2]\,\mathrm{km/s}$:
+- `Nd2CuO4`: `15.9` (`[11.7, 35.2]`)
+- `Sr2CuO2Cl2`: `50.2` (`[36.9, 110.8]`)
+- `La2CuO4`: `81.8` (`[56.8, 170.6]`)
+- `La2CuO4 (J // c)`: `30.5` (`[21.2, 63.7]`)
+- `LSCO p=0.06`: `298.4` (`[207.2, 622.6]`)
+- `Eu-LSCO p=0.08`: `172.3` (`[119.6, 359.5]`)
+- `Nd-LSCO p=0.21 (J // c)`: `440.0` (`[305.6, 918.0]`)
+
+SymPy also proves $\frac{1}{2} - \frac{\Theta}{1+\Theta^2} = \frac{(1-\Theta)^2}{2(1+\Theta^2)} \ge 0$ (exact maximum `1/2` at $\Theta = 1$) for the Senftleben–Beenakker Eq. (4).
+
+---
+
+## 5. Theorem 4 — Mangeolle–Knolle Bosonic Side-Jump Curvature (`arXiv:2505.09741v2`, Dec 2025)
+
+Implementing Eq. (G4) of `arXiv:2505.09741v2` Appendix G verbatim on the 4-component continuum acoustic-boson model of Sec. V.C (Eqs. 58–66, with real-symmetric viscosity matrix $B = \begin{pmatrix}0 & -i\sigma_y \\ i\sigma_y & 0\end{pmatrix}$ and positive-definite symmetrization $S_0 = H_{\mathrm{clean}}^{-1/2} U$) yields (`15/15` checks):
+1. **Exact consistency of published Eqs. (32), (62), and (G4):** Matches smooth-gauge finite differences of Eq. (32) directly; reduces to exact Berry curvature $\Omega_{xy}$ at both $W = K$ and $W = \mathbb{I}_4$ to **`3.54×10⁻¹⁶`**; gauge-invariant under arbitrary diagonal complex rescaling $S_0 \to S_0 \Lambda$ to **`4.44×10⁻¹⁶`**.
+2. **Case (c) ($\eta_{\mathrm{clean}} = 0$, $\Omega_{\mathrm{clean}} \equiv 0$, $W = H + \chi\tilde{\eta} p^2 B$):** Strictly **odd** in $\tilde{\eta}$ (`9.71e-17` at $|\tilde{\eta}| = 0.10$), linear for small $\tilde{\eta}$ (`4.0000×` on `0.005 -> 0.02`), isotropic (`< 1e-11` across 8 angles), and vanishes identically at $\tilde{\eta} = 0$. By contrast, Case (b) ($\eta_{\mathrm{clean}} \neq 0$, $W = \chi\tilde{\eta} p^2 B$) is **strictly independent** of $\tilde{\eta}$ (`0.00e+00`) because $\tilde{\eta}$ cancels between numerator and denominator of Eq. (G4).
+3. **Random-domain cancellation & dilution:** SymPy confirms that for unbiased equal-weight $\pm\tilde{\eta}$ disorder populations, $\frac{1}{2}[(H+\tilde{\eta}V)^2 + (H-\tilde{\eta}V)^2]$ has zero linear-in-$\tilde{\eta}$ cross term, while a net bias $\Delta f = f_+ - f_-$ retains $2\Delta f H V$. Adding independent TR-symmetric background scattering $\Gamma_0$ dilutes $\kappa_{xy}^{\mathrm{dis}}/\kappa_{xx}$ by exact factor $1/(1 + r_{\mathrm{bg}})$ ($r_{\mathrm{bg}} = \Gamma_0/\Gamma_{\mathrm{TRB}}$). Radial midpoint quadrature (`N = 96`) agrees with independent ISO C++17 128-point Gauss–Legendre to **`8.79×10⁻⁶`**.
+
+---
+
+## 6. Theorem 5 — Table I Scaling, `p* = 0.23` Jump Bounds, and Metallic NCCO Screening
+
+1. **Cross-compound scaling (`arXiv:2007.05088v1` Table I, p. 20 PNG; `14/14` checks):**
+   Across the 3 undoped in-plane Mott insulators (`NCO`, `SCOC`, `LCO`), $\kappa_{xx}$ varies by `7.11×` and $|\kappa_{xy}|$ by `9.53×`, yet $|\kappa_{xy}/(\kappa_{xx} H)|$ (side-jump $\tau^0$ invariant) varies by only **`1.43×`** (CV **`0.148`**) versus **`5.30×`** (CV `0.521`) for $|\rho_H|/H$ (skew $\tau^0$) and **`9.53×`** (CV `0.893`) for $|\kappa_{xy}|/H$ (intrinsic $\tau^0$). Log-log OLS yields $\alpha = 1.097$ ($R^2 = 0.9799$). Across all 7 nonzero cuprate rows (`20.1×` in $\kappa_{xx}$), CV ordering persists: side-jump `0.340` (`3.14×`) < skew `0.896` (`26.6×`) < intrinsic `1.249` (`16.1×`), with $\alpha = 0.874$ ($R^2 = 0.8556$). *Caveat:* compound-dependent $v_s, \Theta_D$, and magnetic correlations can shift prefactors, so this favors side-jump-like scaling rather than proving uniqueness.
+2. **Pseudogap-onset `p* = 0.23` vertex-jump bounds (`arXiv:2003.00111v2` p. 13 & `arXiv:2007.05088v1` Table I):**
+   Because $\kappa_{zz}(0.24)/\kappa_{zz}(0.21) = 1.2/2.9 = 0.4138$ at `20 K`, the required jump in the chiral scattering vertex across $p^*$ depends on the transport power $\kappa_{zy} \propto \tau^m \Gamma_{\mathrm{ch}}$:
+   - At `10 K` (`>= 100×` verbatim on $\kappa_{zy}/T$): intrinsic ($m=0$) `>= 100×`; side-jump ($m=1$, same $\kappa_{zz}$ ratio) **`>= 41.4×`**; skew ($m=2$) **`>= 17.1×`**.
+   - At `20 K` ($|\kappa_{zy}(0.24)| < 0.20\,\mathrm{mW/(K\,m)}$): intrinsic **`>= 70×`**; side-jump **`>= 29.0×`**; skew **`>= 12.0×`**.
+3. **Metallic NCCO Thomas–Fermi screening (`arXiv:2310.15892v2`; `x = 0.165`, $a = 3.94\,\text{\AA}, d = c/2 = 6.04\,\text{\AA}, v_s = 3500\,\mathrm{m/s}, T = 22\,\mathrm{K}, q_{\mathrm{th}} = 0.0823\,\text{\AA}^{-1}$):**
+   SymPy confirms $q_{\mathrm{TF},2D} = 2/a_B^*$ and $q_{\mathrm{TF},3D}^2 = \frac{4}{\pi} k_F / a_B^*$. Evaluating exact 3D Yukawa and layered-2D Fetter (1974) attenuation $|V_{\mathrm{scr}}/V_{\mathrm{bare}}|^2$ in 80-dps Arb (matching C++17 to `< 1e-12`):
+   - Typical ($\epsilon_r = 10, m^* = 2 m_e$; $\lambda_{\mathrm{TF},3D} = 2.36\,\text{\AA}$): 3D Yukawa `1.32e-3` (`758×`), Fetter $q_z d = 0$: `6.67e-4` (`1499×`), Fetter $q_z d = \pi$: **`0.0954` (`10.5×`)**, zone-boundary $q_{\mathrm{BZ}} = \pi/a$: `0.608`.
+   - Weakest ($\epsilon_r = 25, m^* = 1 m_e$; $\lambda_{\mathrm{TF},3D} = 5.27\,\text{\AA}$): 3D Yukawa `0.0251` (`39.8×`), Fetter $q_z d = 0$: `0.0137` (`73.0×`), Fetter $q_z d = \pi$: **`0.477` (`2.1×`)**, $q_{\mathrm{BZ}}$: `0.896`.
+   - Strongest ($\epsilon_r = 5, m^* = 4 m_e$; $\lambda_{\mathrm{TF},3D} = 1.18\,\text{\AA}$): 3D Yukawa `8.71e-5` (`11,484×`), Fetter $q_z d = 0$: `4.34e-5` (`23,065×`), Fetter $q_z d = \pi$: `0.0101` (`99.0×`).
+   Thus metallic screening powerfully suppresses long-range *in-phase* Coulomb tails at $\epsilon_r \le 10$, while leaving quantitative **out-of-phase ($q_z d = \pi$) and short-range core ($q \sim \pi/a$)** loopholes.
+
+---
+
+## 7. What Remains Open for PC-471
+
+1. Microscopic derivation of the universal negative sign and magnitudes of $\kappa_{xy}$ and planar $\kappa_{xy}(H\parallel a, b)$ across LCO, NCO, SCOC, NCCO, and hole-doped cuprates.
+2. Whether field-trained magnetic/chiral domain polarization, global monoclinic distortion, or a non-perturbative dynamical defect mechanism generates the observed planar $\kappa_{xy}(H\parallel a) \approx -1.9\,\mathrm{W/(K\,m)}$ in `NCCO x = 0.04` (`arXiv:2310.07696v2`).
+3. Whether strongly exchange-enhanced effective gyrotropic couplings $r_{\mathrm{eff}} \gg r_{\mathrm{ion}}$ (`arXiv:2602.21438v2`) or Mangeolle–Knolle Case (c) local TR-breaking defects (`arXiv:2505.09741v2`) arise microscopically from short-range AFM correlations and drop sharply by `>= 12–41×` (side-jump/skew) across `p* = 0.23`.
