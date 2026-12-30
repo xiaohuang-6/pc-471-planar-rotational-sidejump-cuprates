@@ -139,9 +139,9 @@ def main() -> None:
     def audit_conversion(name: str, P: dict[str, float]) -> dict[str, Any]:
         L = flint.arb(str(P["L_printed_um"] * 1e-6))
         v_over_L = v_lyu / L
-        # Exact dimensional analysis of Eq. (A1) with tau = L/v gives v^2 * v^{-3} * (L/v) = L / v^2;
-        # arXiv:2207.02240v3 Appendix A p. 7 drops the exponent 2 on v in the printed formula
-        # while its numerical fits use the exact v^2 denominator!
+        # Exact formula from arXiv:2207.02240v3 Appendix A p. 7 (verified visually on p. 7 PNG):
+        # kappa_0 = (k_B / (6 pi^2 v)) * (k_B Theta_D / hbar)^3 * (L / v), which already
+        # contains v^2 and reproduces printed 6.8e4 (LCO) and 1.52e4 (SCOC) W/(K m).
         k0_calc = kB * ((kB * Theta_D) ** 3) * L / (6 * pi * pi * v_lyu * v_lyu * (hbar**3))
         A_calc = flint.arb(str(P["A_tilde"])) * v_over_L / (omega_D**4)
         B_calc = flint.arb(str(P["B_tilde"])) * v_over_L / (Theta_D * (omega_D**2))

@@ -7,7 +7,11 @@ What this proves dynamically (SymPy + 80-dps python-flint Arb):
    entries in arXiv:2007.05088 Table I (visually verified from p. 20 PNG):
    Tests exact spreads (max/min) and coefficients of variation (CV) of:
    - Pure intrinsic scaling:    |kappa_xy / H|           (tau^0)
-   - Side-jump scaling:         |kappa_xy / (kappa_xx H)| (tau^0)
+   - Side-jump (indep. n_ch):   |kappa_xy / (kappa_xx H)| (tau^0 ONLY if chiral-scatterer
+                                density n_ch is independent of total lifetime tau and
+                                constant across compounds; if the same disorder sets
+                                both tau^{-1} ~ n_ch and kappa_xy^sj ~ n_ch * tau,
+                                side-jump kappa_xy is tau^0 and falls in |kappa_xy / H|!)
    - Skew-scattering scaling:   |kappa_xy / (kappa_xx^2 H)| = |rho_H / H| (tau^0)
    Evaluated separately for (i) the 3 undoped Mott insulators (NCO, SCOC, LCO)
    and (ii) all 7 cuprate rows (including LSCO 0.06, Eu-LSCO 0.08, LCO c-axis,
@@ -179,6 +183,13 @@ def main() -> None:
         "at_10K_intrinsic_m0_lb": arb_to_float(R_kzy_10K_lb),
         "at_10K_sidejump_m1_lb_same_kzz_ratio": arb_to_float(R_kzy_10K_lb * tau_ratio_024_021),
         "at_10K_skew_m2_lb_same_kzz_ratio": arb_to_float(R_kzy_10K_lb * (tau_ratio_024_021 ** 2)),
+        "sidejump_assumption_note": (
+            "The side-jump jump bounds (>= 41.4x at 10 K, >= 29.0x at 20 K) assume the chiral-scatterer "
+            "density n_ch is decoupled from the change in kappa_zz (i.e., a separate TR-symmetric rate "
+            "dominates tau so kappa_zy^sj ~ tau^1 * n_ch * Delta_y_sj). If the same disorder controls both "
+            "kappa_zz and kappa_zy^sj (tau^{-1} ~ n_ch), side-jump kappa_zy^sj is tau^0 and the required "
+            "jump equals the m=0 bound (>= 100x at 10 K, >= 70x at 20 K)."
+        ),
         "wf_check_note": "2003.00111 p. 13: rho_zz/rho_xx ~ 250 in Nd-LSCO p=0.24 => L_0 sigma_zy < 0.01 mW/(K^2 m).",
     }
 
@@ -303,6 +314,15 @@ def main() -> None:
             "stats_all7_cuprates": stats_all7,
             "log_log_ols_mott3": fit_mott3,
             "log_log_ols_all7": fit_all7,
+            "sidejump_invariant_assumption_note": (
+                "Treating |kappa_xy/(kappa_xx H)| as the side-jump tau^0 invariant assumes a chiral-scatterer "
+                "density n_ch independent of the total phonon lifetime tau and the same across compounds "
+                "(separate TR-symmetric scattering dominates kappa_xx ~ tau). If instead the same disorder "
+                "sets both tau^{-1} ~ n_ch and side-jump kappa_xy^sj ~ n_ch * tau, then side-jump kappa_xy "
+                "is lifetime-independent (tau^0) and falls into the |kappa_xy/H| class with the LARGEST "
+                "cross-compound spread (Mott3: 9.53x, CV 0.893; all7: 16.1x, CV 1.249). Thus the small "
+                "CV of |kappa_xy/(kappa_xx H)| discriminates only under the independent-n_ch assumption."
+            ),
         },
         "part_B_pstar_023_bounds": jump_bounds,
         "part_C_metallic_ncco_screening": {
