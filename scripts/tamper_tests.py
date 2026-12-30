@@ -1,4 +1,4 @@
-"""36 negative / tamper tests verifying that every guard, theorem identity,
+"""42 negative / tamper tests verifying that every guard, theorem identity,
 data file, cross-check tolerance, and optimization refusal rejects tampering.
 
 Run: python3 -B scripts/tamper_tests.py
@@ -85,6 +85,10 @@ def main() -> None:
     # Note: D4h has 5 cubic invariants (Bz(Bx^2+By^2), Bz^3, plus 3 in-plane)
     tests.append(expect_reject("t1_tamper_d4h_d3_dim_not_4",
                                lambda: t1["crystal_32_groups"]["D4h"]["d3_dim"] == 5))
+    tests.append(expect_reject("t1_tamper_2mprime_inplane_forbids_all",
+                               lambda: t1["cuprate_magnetic_point_groups"]["2/m'_y"]["d1_hz_Bx"]
+                               and t1["cuprate_magnetic_point_groups"]["2'/m_x"]["d1_hz_By"]
+                               and (not t1["cuprate_magnetic_point_groups"]["2/m'"]["d1_hz_Bx"])))
 
     # 12-18: Theorem 2 Lieb lattice & 2602.21438 tampers
     p = m2.lieb_params()
@@ -116,6 +120,11 @@ def main() -> None:
     tests.append(expect_reject("t2_tamper_c2_bad_value", t2_c2_wrong_series))
     tests.append(expect_reject("t2_tamper_r0_nonzero_berry", t2_asym_O_breaks_trs))
     tests.append(expect_reject("t2_tamper_90K_main_vs_SM_mismatch_detected", t2_paper_90K_consistency_tamper))
+    tests.append(expect_reject(
+        "t2_tamper_linear_rescaling_equals_nonlinear_response_ratio",
+        lambda: t2["bz_results"]["response_ratio_r_paper_over_r_ion_Z2_N36"]["20"]
+        < 0.1 * t2["eq_s15_s16_audit_80dps"]["bare_ionic_at_15T"]["Z_2"]["mismatch_r_paper_over_r_ion"],
+    ))
 
     # 19-25: Theorem 3 Lyu 2207.02240 & Behnia 2604.03644 tampers
     tests.append(expect_reject("t3_tamper_p4_tau_s_inv_matches_app",

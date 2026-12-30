@@ -521,26 +521,49 @@ def main() -> None:
 
     # 4. Evaluate intrinsic kappa_xy on converging BZ grids (N = 24, 36, 48)
     # plus weak-field linear-response reference r = 0.01 * r_paper (since r_paper = 1.737 meV
-    # opens an ~2 meV acoustic gap near Gamma and is non-perturbative!)
-    temps = [15, 20, 22, 25, 45, 70, 90]
-    r_ion_Z2_meV = arb_to_float((arb_hbar() * arb_const("e_C") * B_15T / M_Cu) / (e * flint.arb("1e-3")))
+    # opens an ~2 meV acoustic gap near Gamma and is non-perturbative!) and direct bare-ionic
+    # calculations at Z* = 1, 2, 4 (with N = 24, 36, 48 mesh check at Z* = 2).
+    temps = [15, 20, 22, 25, 45, 50, 70, 90]
+    r_ion_Z1_meV = arb_to_float((arb_hbar() * flint.arb("1") * e * B_15T / (2 * M_Cu)) / (e * flint.arb("1e-3")))
+    r_ion_Z2_meV = arb_to_float((arb_hbar() * flint.arb("2") * e * B_15T / (2 * M_Cu)) / (e * flint.arb("1e-3")))
+    r_ion_Z4_meV = arb_to_float((arb_hbar() * flint.arb("4") * e * B_15T / (2 * M_Cu)) / (e * flint.arb("1e-3")))
     res_paper_24 = bz_kappa_xy(24, p, r_test, temps)
     res_paper_36 = bz_kappa_xy(36, p, r_test, temps)
     res_paper_48 = bz_kappa_xy(48, p, r_test, temps)
     res_small_36 = bz_kappa_xy(36, p, 0.01 * r_test, temps)
+    res_ion_Z1_36 = bz_kappa_xy(36, p, r_ion_Z1_meV, temps)
+    res_ion_24 = bz_kappa_xy(24, p, r_ion_Z2_meV, temps)
     res_ion_36 = bz_kappa_xy(36, p, r_ion_Z2_meV, temps)
+    res_ion_48 = bz_kappa_xy(48, p, r_ion_Z2_meV, temps)
+    res_ion_Z4_36 = bz_kappa_xy(36, p, r_ion_Z4_meV, temps)
     res_stag_24 = bz_kappa_xy(24, p, 0.0, temps, r_O_stag_meV=r_test)
 
     # Exact linearity check in perturbative regime (0.01 * r_paper vs r_ion)
     ratio_r_small = (0.01 * r_test) / r_ion_Z2_meV
     ratio_k_small_20 = res_small_36["kappa_xy_mWmK"]["20"] / res_ion_36["kappa_xy_mWmK"]["20"]
     ratio_k_small_45 = res_small_36["kappa_xy_mWmK"]["45"] / res_ion_36["kappa_xy_mWmK"]["45"]
+    ratio_k_small_50 = res_small_36["kappa_xy_mWmK"]["50"] / res_ion_36["kappa_xy_mWmK"]["50"]
     lin_rel_err_20 = abs(ratio_k_small_20 - ratio_r_small) / ratio_r_small
     lin_rel_err_45 = abs(ratio_k_small_45 - ratio_r_small) / ratio_r_small
+    lin_rel_err_50 = abs(ratio_k_small_50 - ratio_r_small) / ratio_r_small
+
+    # Actual nonlinear Lieb-lattice response ratios kappa_xy(r_paper) / kappa_xy(r_ion_Z2)
+    # (showing why linearly dividing arXiv:2602.21438v2's 15 T value by 1.158e5 is invalid!)
+    response_ratio_r_paper_over_r_ion_Z2_N36 = {
+        str(T): res_paper_36["kappa_xy_mWmK"][str(T)] / res_ion_36["kappa_xy_mWmK"][str(T)]
+        for T in temps
+    }
+    r_ion_Z2_mesh_rel_diff_36_48 = {
+        str(T): abs(res_ion_48["kappa_xy_mWmK"][str(T)] - res_ion_36["kappa_xy_mWmK"][str(T)])
+        / max(abs(res_ion_48["kappa_xy_mWmK"][str(T)]), 1e-18)
+        for T in temps
+    }
+    r_ion_Z_ratio_Z4_over_Z1_20K = res_ion_Z4_36["kappa_xy_mWmK"]["20"] / res_ion_Z1_36["kappa_xy_mWmK"]["20"]
 
     # Quantify non-perturbative acoustic saturation at r_paper = 1.737 meV (0.42 THz)
     sat_ratio_20 = res_paper_36["kappa_xy_mWmK"]["20"] / (100.0 * res_small_36["kappa_xy_mWmK"]["20"])
     sat_ratio_45 = res_paper_36["kappa_xy_mWmK"]["45"] / (100.0 * res_small_36["kappa_xy_mWmK"]["45"])
+    sat_ratio_50 = res_paper_36["kappa_xy_mWmK"]["50"] / (100.0 * res_small_36["kappa_xy_mWmK"]["50"])
     # Check pointwise sum_{all 12} Omega_n == 0 at test q
     D_t, dDx_t, dDy_t = dynamical_matrix_and_derivs(0.91, 0.57, p)
     G_t = gyrotropic_matrix(r_test)
@@ -571,12 +594,21 @@ def main() -> None:
     paper_90K_SM_mWK2m = 3.75 / 90.0  # 3.75e-3 W/(m K) / 90 K = 0.041667 mW/(K^2 m)
     paper_90K_main_mWK2m = 0.049
     paper_90K_rel_disc = (paper_90K_main_mWK2m - paper_90K_SM_mWK2m) / paper_90K_SM_mWK2m
-    paper_50K_SM_mWK2m = -1.47 / 50.0  # -0.0294 mW/(K^2 m) vs main text "-0.027 near 45 K"
+    paper_50K_SM_mWmK = -1.47         # SM p. 29 quoted at B_eff = 15 T, T = 50 K
+    paper_50K_SM_mWK2m = paper_50K_SM_mWmK / 50.0  # -0.0294 mW/(K^2 m) vs main text "-0.027 near 45 K"
 
-    # Estimate bare-ionic implied magnitude for 2602.21438v2's OWN DFT numbers (linear scaling!)
+    # Revision note (addressing #14662 review point 1):
+    # Linearly rescaling arXiv:2602.21438v2's 15 T value (-1.47 mW/Km at 50 K) by
+    # r_paper / r_ion(Z*=2) = 1.1587e5 is INVALID because SM p. 29 reports a nonlinear
+    # field dependence (and our Lieb-lattice model shows acoustic-gap saturation, with
+    # kappa_xy(r_paper)/kappa_xy(r_ion) ~ 5.1e3 at 20 K and 1.04e4 at 45 K rather than 1.158e5).
+    # We therefore WITHDRAW the earlier linear-rescaled 1.14e-5 mW/Km figure (which also
+    # multiplied -0.0294 by 45 K instead of 50 K) and rely strictly on the direct
+    # weak-field Lieb-lattice calculations at r_ion(Z* = 1, 2, 4).
     ratio_Z2 = arb_to_float(r_paper_THz / flint.arb(str(r_ionic_by_Z["Z_2"]["r_ion_THz"])))
-    dft_rescaled_45K_mWmK = (-0.0294 * 45.0) / ratio_Z2  # ~ -1.32 mWmK / 1.158e5 ~ -1.14e-5 mWmK!
-    dft_rescaled_90K_mWmK = 3.75 / ratio_Z2
+    lco_over_lieb_ion_Z2_20K = abs(-38.6 / res_ion_36["kappa_xy_mWmK"]["20"])
+    nco_over_lieb_ion_Z2_20K = abs(-212.5 / res_ion_36["kappa_xy_mWmK"]["20"])
+    lieb_ion_Z2_50K_mWmK = res_ion_36["kappa_xy_mWmK"]["50"]
 
     # Note: SymPy exact verification of the ionic Lorentz equation
     w_s, M_s, K_s, Z_s, e_s, B_s, m_es = sp.symbols("w M K Z e B me", positive=True)
@@ -598,11 +630,19 @@ def main() -> None:
         "sum_omega_all12_pointwise_zero": bool(abs(om_all12) < 1e-12),
         "linearity_small_r_vs_r_ion_20K": bool(lin_rel_err_20 < 0.01),
         "linearity_small_r_vs_r_ion_45K": bool(lin_rel_err_45 < 0.01),
+        "linearity_small_r_vs_r_ion_50K": bool(lin_rel_err_50 < 0.01),
+        "lieb_ion_Z4_over_Z1_linear_20K": bool(abs(r_ion_Z_ratio_Z4_over_Z1_20K - 4.0) < 1e-4),
         "r_paper_nonperturbative_saturated_20K": bool(0.0 < sat_ratio_20 < 0.5),
+        "nonlinear_response_ratio_lt_freq_ratio_20K_45K": bool(
+            response_ratio_r_paper_over_r_ion_Z2_N36["20"] < 0.1 * ratio_Z2
+            and response_ratio_r_paper_over_r_ion_Z2_N36["45"] < 0.2 * ratio_Z2
+        ),
         "staggered_O_gyrotropic_cancels_kappa": bool(max(abs(v) for v in res_stag_24["kappa_xy_mWmK"].values()) < 1e-9),
         "optical_42meV_frozen_at_20K_below_1e_8": bool(freezeout["E_42meV"]["T_20K"]["c2_over_c2_0"] < 1e-7),
-        "bare_ionic_dft_below_1e_4_mWmK": bool(abs(dft_rescaled_45K_mWmK) < 1e-4),
-        "lco_gap_bare_ionic_above_1e6": bool(abs(-38.6 / dft_rescaled_45K_mWmK) > 1e6),
+        "lieb_direct_bare_ionic_Z2_below_1e_3_mWmK": bool(
+            abs(res_ion_36["kappa_xy_mWmK"]["20"]) < 1e-3 and abs(lieb_ion_Z2_50K_mWmK) < 1e-3
+        ),
+        "lco_gap_lieb_direct_bare_ionic_above_1e4": bool(lco_over_lieb_ion_Z2_20K > 1e4),
         "paper_90K_main_vs_SM_discrepancy_gt_15pct": bool(paper_90K_rel_disc > 0.15),
     }
     all_passed = compute_all_passed(checks)
@@ -620,16 +660,23 @@ def main() -> None:
             "M_Cu_over_me": arb_to_float(M_Cu_over_me),
             "sympy_exact_r_elec_over_r_ion": str(sym_ratio),
             "bare_ionic_at_15T": r_ionic_by_Z,
-            "dft_rescaled_bare_ionic_Z2_45K_mWmK": dft_rescaled_45K_mWmK,
-            "dft_rescaled_bare_ionic_Z2_90K_mWmK": dft_rescaled_90K_mWmK,
-            "lco_exp_over_dft_bare_ionic_Z2": abs(-38.6 / dft_rescaled_45K_mWmK),
-            "nco_exp_over_dft_bare_ionic_Z2": abs(-212.5 / dft_rescaled_45K_mWmK),
+            "withdrawn_linear_rescaling_note": (
+                "The earlier linear-rescaled 1.14e-5 mW/Km figure is WITHDRAWN: (1) arXiv:2602.21438v2 "
+                "reports a nonlinear field dependence at 15 T (and the Lieb-lattice model gives "
+                "response ratios kappa_xy(r_paper)/kappa_xy(r_ion_Z2) far below 1.1587e5), and "
+                "(2) it mixed the SM 50 K slope (-1.47/50 = -0.0294 mW K^-2 m^-1) with T = 45 K. "
+                "Direct weak-field Lieb-lattice results at r_ion(Z* = 1, 2, 4) are reported instead; "
+                "a true DFT bare-ionic bound requires re-running the authors' DFT model at B_eff ~ 1.3e-4 T."
+            ),
+            "lieb_direct_lco_exp_over_ion_Z2_20K": lco_over_lieb_ion_Z2_20K,
+            "lieb_direct_nco_exp_over_ion_Z2_20K": nco_over_lieb_ion_Z2_20K,
         },
         "paper_internal_consistency_audit": {
             "main_text_p11_90K_mWK2m": paper_90K_main_mWK2m,
             "SM_p29_90K_kappa_mWmK": 3.75,
             "SM_p29_90K_kappa_over_T_mWK2m": paper_90K_SM_mWK2m,
             "rel_discrepancy_90K_main_vs_SM": paper_90K_rel_disc,
+            "SM_p29_50K_kappa_mWmK": paper_50K_SM_mWmK,
             "SM_p29_50K_kappa_over_T_mWK2m": paper_50K_SM_mWK2m,
             "main_text_zero_crossing_K": 66.0,
             "SM_p29_zero_crossing_interval_K": [70.0, 75.0],
@@ -646,14 +693,23 @@ def main() -> None:
             "r_paper_N36": res_paper_36,
             "r_paper_N48": res_paper_48,
             "r_small_0p01_N36": res_small_36,
+            "r_ion_Z1_N36": res_ion_Z1_36,
+            "r_ion_Z2_N24": res_ion_24,
             "r_ion_Z2_N36": res_ion_36,
+            "r_ion_Z2_N48": res_ion_48,
+            "r_ion_Z4_N36": res_ion_Z4_36,
+            "r_ion_Z2_mesh_rel_diff_36_to_48": r_ion_Z2_mesh_rel_diff_36_48,
+            "r_ion_Z4_over_Z1_ratio_20K": r_ion_Z_ratio_Z4_over_Z1_20K,
+            "response_ratio_r_paper_over_r_ion_Z2_N36": response_ratio_r_paper_over_r_ion_Z2_N36,
             "staggered_O_only_N24": res_stag_24,
             "mesh_rel_diff_36_to_48": conv_36_48,
             "sum_omega_all12_pointwise": om_all12,
             "linearity_small_r_rel_err_20K": lin_rel_err_20,
             "linearity_small_r_rel_err_45K": lin_rel_err_45,
+            "linearity_small_r_rel_err_50K": lin_rel_err_50,
             "nonperturbative_saturation_ratio_20K": sat_ratio_20,
             "nonperturbative_saturation_ratio_45K": sat_ratio_45,
+            "nonperturbative_saturation_ratio_50K": sat_ratio_50,
         },
         "checks": checks,
         "all_passed": all_passed,

@@ -1,6 +1,6 @@
 {
   "all_rejected": true,
-  "rejected_count": 40,
+  "rejected_count": 42,
   "tests": [
     {
       "name": "refuse_python_dash_O_exit_2",
@@ -47,6 +47,10 @@
       "rejected": true
     },
     {
+      "name": "t1_tamper_2mprime_inplane_forbids_all",
+      "rejected": true
+    },
+    {
       "name": "t2_tamper_broken_acoustic_sum_rule",
       "rejected": true
     },
@@ -72,6 +76,10 @@
     },
     {
       "name": "t2_tamper_90K_main_vs_SM_mismatch_detected",
+      "rejected": true
+    },
+    {
+      "name": "t2_tamper_linear_rescaling_equals_nonlinear_response_ratio",
       "rejected": true
     },
     {
@@ -163,5 +171,5 @@
       "rejected": true
     }
   ],
-  "total_tests": 40
+  "total_tests": 42
 }

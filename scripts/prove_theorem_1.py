@@ -168,11 +168,14 @@ IN_PLANE_GROUPS: dict[str, list[sp.Matrix]] = {
     "D4h":    [C4Z, C2X, INV],
 }
 
-# Key cuprate magnetic point groups (generators with t=+1 unitary, t=-1 antiunitary)
+# Key cuprate magnetic point groups (generators with t=+1 unitary, t=-1 antiunitary).
+# Orientations are given EXPLICITLY because monoclinic subgroups allow linear
+# planar Hall response whenever their unique twofold axis or mirror normal lies
+# in the ab plane (e.g. // a, // b, or // [110]), and forbid it when // c!
 MAG_GROUPS: dict[str, tuple[str, list[tuple[sp.Matrix, int]]]] = {
-    "4/mmm1'":  ("Paramagnetic tetragonal (NCCO, Eu-LSCO, SCOC T>T_N)",
+    "4/mmm1'":  ("Paramagnetic tetragonal (NCCO, Eu-LSCO, SCOC T>T_N; c-axis unique)",
                  [(C4Z, 1), (C2X, 1), (INV, 1), (I3, -1)]),
-    "mmm1'":    ("Paramagnetic orthorhombic (LCO T>T_N, YBCO)",
+    "mmm1'":    ("Paramagnetic orthorhombic (LCO T>T_N, YBCO; axes // a,b,c)",
                  [(C2Z, 1), (C2X, 1), (INV, 1), (I3, -1)]),
     "m'm'm":    ("Orthorhombic canted AFM allowing weak FM M_c (e.g. LCO single layer)",
                  [(SIGX, -1), (SIGY, -1), (SIGZ, 1)]),
@@ -190,16 +193,40 @@ MAG_GROUPS: dict[str, tuple[str, list[tuple[sp.Matrix, int]]]] = {
                  [(C4Z, -1), (C2X, 1), (SIGZ, -1)]),
     "4/mm'm'":  ("Tetragonal FM M_c (h_z(0) allowed)",
                  [(C4Z, 1), (C2X, -1), (INV, 1)]),
-    "2'/m'":    ("Monoclinic (C2' || x, sig_x') — planar M_y/M_z allowed",
+    "2'/m'":    ("Monoclinic (C2' || a, sig_a') — planar M_b/M_c allowed",
                  [(C2X, -1), (SIGX, -1)]),
-    "2/m'":     ("Monoclinic ME (C2 || z, INV') — PT-symmetric",
+    "2'/m'_y":  ("Monoclinic (C2' || b, sig_b') — planar M_a/M_c allowed",
+                 [(C2Y, -1), (SIGY, -1)]),
+    "2'/m'_z":  ("Monoclinic (C2' || c, sig_c') — forbids planar B-odd",
+                 [(C2Z, -1), (SIGZ, -1)]),
+    "2/m'":     ("Monoclinic ME (C2 || c, INV') — PT-symmetric, forbids planar B-odd",
                  [(C2Z, 1), (INV, -1)]),
-    "2'/m":     ("Monoclinic canted (C2' || z, sig_z) — M_x/M_y allowed",
+    "2/m'_x":   ("Monoclinic ME (C2 || a, INV') — PT-symmetric, allows H // b",
+                 [(C2X, 1), (INV, -1)]),
+    "2/m'_y":   ("Monoclinic ME (C2 || b, INV') — PT-symmetric, allows H // a",
+                 [(C2Y, 1), (INV, -1)]),
+    "2/m'_110": ("Monoclinic ME (C2 || [110], INV') — allows both, chi_zx = -chi_zy",
+                 [(C2D, 1), (INV, -1)]),
+    "2'/m":     ("Monoclinic canted (C2' || c, sig_c) — forbids planar B-odd",
                  [(C2Z, -1), (SIGZ, 1)]),
-    "m'":       ("Single antiunitary mirror sig_y' (M_x, M_z allowed)",
+    "2'/m_x":   ("Monoclinic canted (C2' || a, sig_a) — allows H // b",
+                 [(C2X, -1), (SIGX, 1)]),
+    "2'/m_y":   ("Monoclinic canted (C2' || b, sig_b) — allows H // a",
+                 [(C2Y, -1), (SIGY, 1)]),
+    "2'/m_110": ("Monoclinic canted (C2' || [110], sig_110) — allows both, chi_zx = -chi_zy",
+                 [(C2D, -1), (SIGD, 1)]),
+    "m'":       ("Single antiunitary mirror sig_b' (perp b; M_a, M_c & H // a allowed)",
                  [(SIGY, -1)]),
-    "2'":       ("Single antiunitary C2' || x (M_y, M_z allowed)",
+    "m'_x":     ("Single antiunitary mirror sig_a' (perp a; M_b, M_c & H // b allowed)",
+                 [(SIGX, -1)]),
+    "m'_z":     ("Single antiunitary mirror sig_c' (perp c; forbids planar B-odd)",
+                 [(SIGZ, -1)]),
+    "2'":       ("Single antiunitary C2' || a (M_b, M_c & H // b allowed)",
                  [(C2X, -1)]),
+    "2'_y":     ("Single antiunitary C2' || b (M_a, M_c & H // a allowed)",
+                 [(C2Y, -1)]),
+    "2'_z":     ("Single antiunitary C2' || c (forbids planar B-odd)",
+                 [(C2Z, -1)]),
 }
 
 
@@ -651,6 +678,18 @@ def main() -> None:
             not crystal_results["D3d"]["d1_hz_Bx"]
             and not crystal_results["D6h"]["d1_hz_Bx"]
         ),
+        "monoclinic_mag_inplane_settings_allow_planar": (
+            (not mag_results["2/m'"]["d1_hz_Bx"]) and (not mag_results["2/m'"]["d1_hz_By"])
+            and (not mag_results["2'/m"]["d1_hz_Bx"]) and (not mag_results["2'/m"]["d1_hz_By"])
+            and (not mag_results["2'/m'_z"]["d1_hz_Bx"]) and (not mag_results["2'/m'_z"]["d1_hz_By"])
+            and mag_results["2/m'_x"]["d1_hz_By"] and (not mag_results["2/m'_x"]["d1_hz_Bx"])
+            and mag_results["2/m'_y"]["d1_hz_Bx"] and (not mag_results["2/m'_y"]["d1_hz_By"])
+            and mag_results["2'/m_x"]["d1_hz_By"] and (not mag_results["2'/m_x"]["d1_hz_Bx"])
+            and mag_results["2'/m_y"]["d1_hz_Bx"] and (not mag_results["2'/m_y"]["d1_hz_By"])
+            and mag_results["2'/m'_y"]["d1_hz_Bx"] and (not mag_results["2'/m'_y"]["d1_hz_By"])
+            and mag_results["2/m'_110"]["d1_hz_Bx"] and mag_results["2/m'_110"]["d1_hz_By"]
+            and mag_results["2'/m_110"]["d1_hz_Bx"] and mag_results["2'/m_110"]["d1_hz_By"]
+        ),
     }
 
     # Check exact equality: for C2x, det=+1, Rzz=-1, Rxx=+1 => eff_sign = -1 (forbidden!).
@@ -667,6 +706,13 @@ def main() -> None:
     payload = {
         "theorem": "T1_planar_THE_onsager_casimir_selection_rules",
         "source_arxiv": "2310.07696v2",
+        "orientation_note": (
+            "The 32 crystallographic grey point-group table uses the principal-axis || c (unique-axis z) "
+            "setting, in which only C1 and Ci allow linear planar kappa_xy(H_x) or kappa_xy(H_y). "
+            "Monoclinic groups C2, Cs, C2h and their magnetic counterparts (2/m', 2'/m, 2'/m', 2', m') "
+            "DO allow linear planar Hall response when their twofold axis or mirror normal lies in the "
+            "ab plane (// a allows H // b; // b allows H // a; // [110] allows both with chi_zx = -chi_zy)."
+        ),
         "crystal_32_groups": crystal_results,
         "planar_parallel_allowed_d1_standard_setting": sorted(planar_par_allowed_d1),
         "planar_perp_allowed_d1_standard_setting": sorted(planar_perp_allowed_d1),
